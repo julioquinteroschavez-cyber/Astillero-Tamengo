@@ -1,0 +1,1844 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Astillero Naval Puerto Quijarro – Infografía</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #0a1628;
+  --deep: #0d1f3c;
+  --mid: #1a3560;
+  --steel: #2b5ea7;
+  --sky: #4a90d9;
+  --ice: #8ec6f0;
+  --gold: #c9973a;
+  --gold-light: #f0c060;
+  --silver: #b8c8dc;
+  --white: #f0f4f8;
+  --red: #c0392b;
+  --green: #1a7a4a;
+  --green-light: #27ae60;
+  --font-display: 'Bebas Neue', sans-serif;
+  --font-body: 'Crimson Pro', serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: #05101e;
+  font-family: var(--font-body);
+  color: var(--white);
+  overflow: hidden;
+}
+
+/* ─── SHELL ─── */
+#app {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ─── TOPBAR ─── */
+#topbar {
+  background: var(--navy);
+  border-bottom: 2px solid var(--gold);
+  padding: 8px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-shrink: 0;
+  z-index: 100;
+}
+#topbar .logo {
+  font-family: var(--font-display);
+  letter-spacing: 4px;
+  font-size: 13px;
+  color: var(--gold);
+  white-space: nowrap;
+}
+#slide-counter {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ice);
+  white-space: nowrap;
+}
+.top-btn {
+  background: none;
+  border: 1px solid var(--steel);
+  color: var(--silver);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  padding: 4px 10px;
+  cursor: pointer;
+  border-radius: 3px;
+  transition: all .2s;
+  white-space: nowrap;
+}
+.top-btn:hover { background: var(--steel); color: var(--white); }
+.top-btn.gold { border-color: var(--gold); color: var(--gold); }
+.top-btn.gold:hover { background: var(--gold); color: var(--navy); }
+
+/* ─── MAIN AREA ─── */
+#main {
+  flex: 1;
+  display: flex;
+  overflow: hidden;
+}
+
+/* ─── SIDEBAR ─── */
+#sidebar {
+  width: 200px;
+  background: var(--navy);
+  border-right: 1px solid #1e3a6a;
+  overflow-y: auto;
+  flex-shrink: 0;
+  padding: 10px 0;
+}
+#sidebar::-webkit-scrollbar { width: 4px; }
+#sidebar::-webkit-scrollbar-thumb { background: var(--steel); border-radius: 2px; }
+
+.thumb {
+  padding: 8px 12px;
+  cursor: pointer;
+  border-left: 3px solid transparent;
+  transition: all .2s;
+  border-bottom: 1px solid #0f2240;
+}
+.thumb:hover { background: var(--deep); border-left-color: var(--sky); }
+.thumb.active { background: var(--deep); border-left-color: var(--gold); }
+.thumb-num {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  color: var(--gold);
+  margin-bottom: 2px;
+}
+.thumb-title {
+  font-size: 10px;
+  color: var(--silver);
+  line-height: 1.3;
+}
+
+/* ─── SLIDE AREA ─── */
+#slide-area {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+#slide-viewport {
+  flex: 1;
+  overflow: hidden;
+  position: relative;
+  background: radial-gradient(ellipse at 20% 20%, #0d2040 0%, #05101e 70%);
+}
+
+.slide {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%;
+  height: 100%;
+  padding: 40px 50px;
+  overflow-y: auto;
+  opacity: 0;
+  pointer-events: none;
+  visibility: hidden;
+  transition: opacity .3s ease;
+}
+.slide::-webkit-scrollbar { width: 4px; }
+.slide::-webkit-scrollbar-thumb { background: var(--steel); border-radius: 2px; }
+.slide.active {
+  opacity: 1;
+  pointer-events: all;
+  visibility: visible;
+  animation: slidein .35s ease;
+}
+
+@keyframes slidein {
+  from { opacity: 0; transform: translateX(18px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+/* ─── NAV BAR ─── */
+#navbar {
+  background: var(--navy);
+  border-top: 1px solid #1e3a6a;
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  flex-shrink: 0;
+}
+.nav-btn {
+  background: var(--mid);
+  border: none;
+  color: var(--white);
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background .2s;
+  display: flex; align-items: center; justify-content: center;
+}
+.nav-btn:hover { background: var(--steel); }
+.progress-bar-wrap {
+  flex: 1;
+  max-width: 400px;
+  height: 4px;
+  background: #1e3a6a;
+  border-radius: 2px;
+  overflow: hidden;
+}
+#progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg, var(--gold), var(--sky));
+  border-radius: 2px;
+  transition: width .3s ease;
+}
+
+/* ─── MODALS ─── */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.75);
+  z-index: 1000;
+  align-items: center;
+  justify-content: center;
+}
+.modal-overlay.open { display: flex; }
+.modal {
+  background: var(--deep);
+  border: 1px solid var(--steel);
+  border-radius: 8px;
+  padding: 28px;
+  max-width: 620px;
+  width: 90%;
+  max-height: 80vh;
+  overflow-y: auto;
+}
+.modal h2 {
+  font-family: var(--font-display);
+  letter-spacing: 2px;
+  color: var(--gold);
+  margin-bottom: 16px;
+  font-size: 20px;
+}
+.modal label { font-size: 12px; color: var(--silver); display: block; margin-bottom: 4px; margin-top: 12px; }
+.modal input, .modal textarea, .modal select {
+  width: 100%;
+  background: var(--navy);
+  border: 1px solid var(--steel);
+  color: var(--white);
+  font-family: var(--font-body);
+  font-size: 14px;
+  padding: 8px 10px;
+  border-radius: 4px;
+}
+.modal textarea { resize: vertical; min-height: 90px; }
+.modal-btns { display: flex; gap: 10px; margin-top: 20px; justify-content: flex-end; }
+.modal-btn {
+  padding: 8px 20px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+}
+.modal-btn.primary { background: var(--gold); color: var(--navy); }
+.modal-btn.secondary { background: var(--mid); color: var(--white); }
+.modal-btn:hover { opacity: .85; }
+
+/* ─── EDIT TOGGLE ─── */
+[contenteditable="true"] {
+  outline: 1px dashed rgba(74,144,217,.4);
+  border-radius: 3px;
+  min-height: 1em;
+}
+[contenteditable="true"]:focus {
+  outline: 1px solid var(--sky);
+  background: rgba(74,144,217,.06);
+}
+
+/* ─── SLIDE TYPOGRAPHY ─── */
+.slide-section-label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--gold);
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+.slide-title {
+  font-family: var(--font-display);
+  font-size: 42px;
+  letter-spacing: 3px;
+  color: var(--white);
+  line-height: 1;
+  margin-bottom: 6px;
+}
+.slide-subtitle {
+  font-family: var(--font-display);
+  font-size: 24px;
+  letter-spacing: 2px;
+  color: var(--ice);
+  margin-bottom: 20px;
+}
+.slide-body {
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--silver);
+  max-width: 860px;
+}
+.slide-body p { margin-bottom: 12px; }
+.highlight { color: var(--gold-light); font-weight: 600; }
+.accent-line {
+  display: block;
+  width: 60px;
+  height: 3px;
+  background: linear-gradient(90deg, var(--gold), transparent);
+  margin-bottom: 20px;
+}
+
+/* ─── DIVIDER ─── */
+.gold-line {
+  border: none;
+  border-top: 1px solid var(--gold);
+  opacity: .3;
+  margin: 20px 0;
+}
+
+/* ─── CARDS ─── */
+.cards {
+  display: grid;
+  gap: 16px;
+}
+.cards.cols-2 { grid-template-columns: 1fr 1fr; }
+.cards.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
+.card {
+  background: rgba(255,255,255,.04);
+  border: 1px solid rgba(74,144,217,.25);
+  border-radius: 6px;
+  padding: 18px;
+}
+.card-icon { font-size: 28px; margin-bottom: 10px; }
+.card-title {
+  font-family: var(--font-display);
+  font-size: 16px;
+  letter-spacing: 1px;
+  color: var(--gold);
+  margin-bottom: 6px;
+}
+.card-body { font-size: 13px; color: var(--silver); line-height: 1.6; }
+
+/* ─── TABLE ─── */
+.tbl-wrap { overflow-x: auto; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+th {
+  background: var(--mid);
+  color: var(--gold);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 2px;
+  padding: 10px 12px;
+  text-align: left;
+  border-bottom: 2px solid var(--gold);
+}
+td {
+  padding: 9px 12px;
+  border-bottom: 1px solid rgba(255,255,255,.06);
+  color: var(--silver);
+  vertical-align: top;
+}
+tr:hover td { background: rgba(74,144,217,.06); }
+td[contenteditable="true"]:focus { background: rgba(74,144,217,.1); }
+
+/* ─── STAT BOXES ─── */
+.stat-row { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 20px; }
+.stat-box {
+  flex: 1;
+  min-width: 120px;
+  background: rgba(255,255,255,.04);
+  border: 1px solid var(--gold);
+  border-radius: 6px;
+  padding: 16px;
+  text-align: center;
+}
+.stat-num {
+  font-family: var(--font-display);
+  font-size: 36px;
+  color: var(--gold-light);
+  letter-spacing: 1px;
+}
+.stat-label { font-size: 11px; color: var(--silver); margin-top: 4px; }
+
+/* ─── TIMELINE ─── */
+.timeline { position: relative; padding-left: 28px; }
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 7px; top: 0; bottom: 0;
+  width: 2px;
+  background: linear-gradient(180deg, var(--gold), var(--sky), transparent);
+}
+.tl-item { position: relative; margin-bottom: 18px; }
+.tl-dot {
+  position: absolute;
+  left: -28px;
+  top: 4px;
+  width: 14px; height: 14px;
+  background: var(--gold);
+  border-radius: 50%;
+  border: 2px solid var(--navy);
+}
+.tl-phase {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--gold);
+  letter-spacing: 2px;
+}
+.tl-title {
+  font-family: var(--font-display);
+  font-size: 17px;
+  color: var(--white);
+  letter-spacing: 1px;
+}
+.tl-body { font-size: 13px; color: var(--silver); line-height: 1.5; margin-top: 4px; }
+
+/* ─── PILL TAGS ─── */
+.tags { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+.tag {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  padding: 4px 10px;
+  border-radius: 20px;
+  border: 1px solid var(--steel);
+  color: var(--ice);
+}
+.tag.gold { border-color: var(--gold); color: var(--gold); }
+.tag.green { border-color: var(--green-light); color: var(--green-light); }
+
+/* ─── CHART BAR (CSS) ─── */
+.bar-chart { margin-top: 16px; }
+.bar-row { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+.bar-label { font-size: 12px; color: var(--silver); min-width: 160px; }
+.bar-track { flex: 1; height: 16px; background: rgba(255,255,255,.06); border-radius: 3px; overflow: hidden; }
+.bar-fill { height: 100%; border-radius: 3px; transition: width 1s ease; }
+.bar-val { font-family: var(--font-mono); font-size: 11px; color: var(--gold); min-width: 40px; text-align: right; }
+
+/* ─── DONUT CHART (SVG) ─── */
+.donut-wrap { display: flex; align-items: center; gap: 24px; margin-top: 12px; }
+.donut-legend { display: flex; flex-direction: column; gap: 8px; }
+.legend-row { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--silver); }
+.legend-dot { width: 12px; height: 12px; border-radius: 50%; flex-shrink: 0; }
+
+/* ─── IMAGE SLOTS ─── */
+.img-slot {
+  width: 100%;
+  min-height: 160px;
+  border: 2px dashed rgba(74,144,217,.4);
+  border-radius: 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: border-color .2s, background .2s;
+  position: relative;
+  overflow: hidden;
+  background: rgba(255,255,255,.02);
+}
+.img-slot:hover { border-color: var(--sky); background: rgba(74,144,217,.05); }
+.img-slot img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.img-slot-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--steel);
+  text-align: center;
+  z-index: 1;
+  pointer-events: none;
+}
+.img-slot-icon { font-size: 28px; margin-bottom: 6px; z-index: 1; }
+
+/* ─── TWO COLUMN ─── */
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; }
+.three-col { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; align-items: start; }
+
+/* ─── COVER SLIDE ─── */
+#slide-0 {
+  position: relative;
+}
+#slide-0.active {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+#slide-0 .bg-pattern {
+  position: absolute;
+  inset: 0;
+  opacity: .07;
+  background-image: repeating-linear-gradient(
+    45deg,
+    var(--steel) 0, var(--steel) 1px,
+    transparent 0, transparent 50%
+  );
+  background-size: 20px 20px;
+}
+#slide-0 .cover-anchor {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--gold);
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+#slide-0 .cover-title {
+  font-family: var(--font-display);
+  font-size: 72px;
+  letter-spacing: 6px;
+  line-height: .95;
+  color: var(--white);
+  margin-bottom: 10px;
+}
+#slide-0 .cover-sub {
+  font-family: var(--font-display);
+  font-size: 32px;
+  letter-spacing: 4px;
+  color: var(--gold);
+  margin-bottom: 20px;
+}
+#slide-0 .cover-meta {
+  font-size: 14px;
+  color: var(--silver);
+  line-height: 1.6;
+}
+#slide-0 .cover-badge {
+  display: inline-block;
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  padding: 5px 14px;
+  border-radius: 2px;
+  margin-top: 20px;
+  letter-spacing: 3px;
+}
+
+/* ─── CONCLUSION BULLETS ─── */
+.concl-item {
+  display: flex;
+  gap: 14px;
+  padding: 14px;
+  background: rgba(255,255,255,.03);
+  border-left: 3px solid var(--gold);
+  border-radius: 0 6px 6px 0;
+  margin-bottom: 10px;
+}
+.concl-icon { font-size: 20px; flex-shrink: 0; }
+.concl-text { font-size: 14px; color: var(--silver); line-height: 1.6; }
+
+/* ─── SCROLLBAR ─── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-thumb { background: var(--mid); border-radius: 3px; }
+
+/* ─── RESPONSIVE: hide sidebar on narrow ─── */
+@media (max-width: 700px) {
+  #sidebar { display: none; }
+}
+</style>
+</head>
+<body>
+
+<div id="app">
+
+  <!-- TOP BAR -->
+  <div id="topbar">
+    <div class="logo">⚓ ASTILLERO NAVAL · PUERTO QUIJARRO</div>
+    <div id="slide-counter">SLIDE 1 / 25</div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <button class="top-btn gold" onclick="openUploadModal()">📷 Subir Imagen</button>
+      <button class="top-btn" onclick="openAddSlideModal()">+ Slide</button>
+      <button class="top-btn" onclick="toggleEdit()">✏️ Editar</button>
+      <button class="top-btn" onclick="window.print()">🖨️ Imprimir</button>
+    </div>
+  </div>
+
+  <div id="main">
+
+    <!-- SIDEBAR -->
+    <div id="sidebar" id="sidebar-nav"></div>
+
+    <!-- SLIDE AREA -->
+    <div id="slide-area">
+      <div id="slide-viewport">
+
+        <!-- ══════════════════ SLIDE 0 – PORTADA ══════════════════ -->
+        <div class="slide active" id="slide-0">
+          <div class="bg-pattern"></div>
+          <div style="position:relative;z-index:1;max-width:800px;">
+            <div class="cover-anchor" contenteditable="false">Estudio de Caso · Preinversión Pública · Gestión 2026</div>
+            <div class="cover-title" contenteditable="false">CONSTRUCCIÓN<br>Y EQUIPAMIENTO<br>DEL ASTILLERO<br>NAVAL</div>
+            <div class="cover-sub" contenteditable="false">Puerto Quijarro – Canal Tamengo</div>
+            <div class="accent-line"></div>
+            <div class="cover-meta slide-body">
+              <p contenteditable="false">La infraestructura naval en Bolivia constituye un pilar fundamental para el ejercicio pleno de la soberanía estatal y el impulso del desarrollo económico integral mediante la articulación de sus cuencas hidrográficas.</p>
+            </div>
+            <div class="cover-badge" contenteditable="false">DOCUMENTO ACADÉMICO · 2026</div>
+          </div>
+          <div style="margin-top:30px;">
+            <div class="img-slot" style="height:180px;" onclick="triggerImageUpload(this)">
+              <div class="img-slot-icon">🚢</div>
+              <div class="img-slot-label">Haz clic para subir imagen de portada</div>
+              <input type="file" accept="image/*" style="display:none" onchange="loadImage(this)">
+            </div>
+          </div>
+        </div>
+
+        <!-- ══════════════════ SLIDE 1 – ÍNDICE ══════════════════ -->
+        <div class="slide" id="slide-1">
+          <div class="slide-section-label">Contenido</div>
+          <div class="slide-title" contenteditable="false">ÍNDICE GENERAL</div>
+          <span class="accent-line"></span>
+          <div class="cards cols-2">
+            <div class="card">
+              <div class="card-icon">📌</div>
+              <div class="card-title">Introducción</div>
+              <div class="card-body" contenteditable="false">Contexto, justificación y relevancia estratégica del proyecto de Astillero Naval en el Canal Tamengo.</div>
+            </div>
+            <div class="card">
+              <div class="card-icon">🗺️</div>
+              <div class="card-title">Identificación de la Necesidad</div>
+              <div class="card-body" contenteditable="false">Diagnóstico operativo y alineación con el Plan Bolivia 2026-2030, Eje 6.</div>
+            </div>
+            <div class="card">
+              <div class="card-icon">📋</div>
+              <div class="card-title">Informe Técnico (ITCP)</div>
+              <div class="card-body" contenteditable="false">Condiciones previas, legalidad del predio, factores ambientales y voluntad institucional.</div>
+            </div>
+            <div class="card">
+              <div class="card-icon">🏛️</div>
+              <div class="card-title">Clasificación del Proyecto</div>
+              <div class="card-body" contenteditable="false">Tipología IV – Fortalecimiento Institucional según el Ministerio de Planificación.</div>
+            </div>
+            <div class="card">
+              <div class="card-icon">📐</div>
+              <div class="card-title">EDTP</div>
+              <div class="card-body" contenteditable="false">Estudio de Diseño Técnico de Preinversión: ingeniería, organización y sostenibilidad.</div>
+            </div>
+            <div class="card">
+              <div class="card-icon">💰</div>
+              <div class="card-title">Financiamiento & Ejecución</div>
+              <div class="card-body" contenteditable="false">Registro SISIN, aseguramiento financiero, contratación pública y ejecución física.</div>
+            </div>
+            <div class="card">
+              <div class="card-icon">✅</div>
+              <div class="card-title">Recepción y Operación</div>
+              <div class="card-body" contenteditable="false">Cierre administrativo, evaluación posterior e impacto en el Eje 6 del Plan Bolivia.</div>
+            </div>
+            <div class="card">
+              <div class="card-icon">🎓</div>
+              <div class="card-title">Conclusiones & Lecciones</div>
+              <div class="card-body" contenteditable="false">Hallazgos clave y lecciones aprendidas del proceso de preinversión pública.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ══════════════════ SLIDE 2 – INTRODUCCIÓN ══════════════════ -->
+        <div class="slide" id="slide-2">
+          <div class="slide-section-label">Sección I</div>
+          <div class="slide-title" contenteditable="false">INTRODUCCIÓN</div>
+          <span class="accent-line"></span>
+          <div class="two-col">
+            <div>
+              <div class="slide-body">
+                <p contenteditable="false">La infraestructura naval en Bolivia constituye un <span class="highlight">pilar fundamental</span> para el ejercicio pleno de la soberanía estatal y el impulso del desarrollo económico integral mediante la articulación de sus cuencas hidrográficas.</p>
+                <p contenteditable="false">En el marco de la planificación nacional y el fortalecimiento de la <span class="highlight">Armada Boliviana</span>, el proyecto emerge como una respuesta estructural a las necesidades de mantenimiento, reparación y construcción de unidades fluviales que actualmente limitan la eficiencia logística en la hidrovía Paraguay-Paraná.</p>
+                <p contenteditable="false">El presente estudio tiene la finalidad técnica de establecer el procedimiento metódico para la <span class="highlight">gestión integral de proyectos de inversión pública</span> en el sector defensa, definiendo la ruta y los instrumentos de planificación obligatorios.</p>
+              </div>
+              <div class="tags">
+                <span class="tag gold">Soberanía Naval</span>
+                <span class="tag">Preinversión</span>
+                <span class="tag green">Desarrollo Regional</span>
+                <span class="tag">Hidrovía Paraguay-Paraná</span>
+              </div>
+            </div>
+            <div>
+              <div class="img-slot" style="height:220px;" onclick="triggerImageUpload(this)">
+                <div class="img-slot-icon">🗺️</div>
+                <div class="img-slot-label">Mapa de la hidrovía<br>Paraguay-Paraná</div>
+                <input type="file" accept="image/*" style="display:none" onchange="loadImage(this)">
+              </div>
+              <div style="margin-top:12px;">
+                <div class="stat-row">
+                  <div class="stat-box">
+                    <div class="stat-num" contenteditable="false">2026</div>
+                    <div class="stat-label">Gestión del estudio</div>
+                  </div>
+                  <div class="stat-box">
+                    <div class="stat-num" contenteditable="false">RM 115</div>
+                    <div class="stat-label">Marco normativo</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ══════════════════ SLIDE 3 – CONTEXTO ESTRATÉGICO ══════════════════ -->
+        <div class="slide" id="slide-3">
+          <div class="slide-section-label">Sección I · Contexto</div>
+          <div class="slide-title" contenteditable="false">CONTEXTO<br>ESTRATÉGICO</div>
+          <span class="accent-line"></span>
+          <div class="stat-row">
+            <div class="stat-box">
+              <div class="stat-num" contenteditable="false">40–48M</div>
+              <div class="stat-label">USD proyectados</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-num" contenteditable="false">Tipo IV</div>
+              <div class="stat-label">Clasificación proyecto</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-num" contenteditable="false">Eje 6</div>
+              <div class="stat-label">Plan Bolivia 2026-2030</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-num" contenteditable="false">SEIF-D</div>
+              <div class="stat-label">Sistema estatal</div>
+            </div>
+          </div>
+          <div class="slide-body">
+            <p contenteditable="false">La relevancia de esta iniciativa radica no solo en su capacidad de <span class="highlight">reducir la dependencia tecnológica externa</span>, sino en su potencial para consolidarse como un nodo industrial estratégico en el oriente boliviano que fomente la integración regional y la seguridad de las operaciones en los ejes fluviales nacionales.</p>
+          </div>
+          <div class="cards cols-3" style="margin-top:16px;">
+            <div class="card">
+              <div class="card-icon">⚓</div>
+              <div class="card-title">Soberanía</div>
+              <div class="card-body" contenteditable="false">Control soberano de la hidrovía y autonomía logística de la Armada Boliviana.</div>
+            </div>
+            <div class="card">
+              <div class="card-icon">🏭</div>
+              <div class="card-title">Industria</div>
+              <div class="card-body" contenteditable="false">Nodo industrial estratégico en el oriente boliviano con proyección regional.</div>
+            </div>
+            <div class="card">
+              <div class="card-icon">🌍</div>
+              <div class="card-title">Integración</div>
+              <div class="card-body" contenteditable="false">Fortalecimiento de la integración territorial y seguridad en ejes fluviales nacionales.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ══════════════════ SLIDE 4 – DESARROLLO GENERAL ══════════════════ -->
+        <div class="slide" id="slide-4">
+          <div class="slide-section-label">Sección II</div>
+          <div class="slide-title" contenteditable="false">DESARROLLO</div>
+          <span class="accent-line"></span>
+          <div class="two-col">
+            <div class="slide-body">
+              <p contenteditable="false">El despliegue de las capacidades operativas para la construcción y equipamiento del astillero naval en el Canal Tamengo exige un análisis que integre las <span class="highlight">directrices de la planificación nacional</span> con las particularidades técnicas propias de la infraestructura naval en zonas fronterizas.</p>
+              <p contenteditable="false">En este sentido, la presente sección detalla los componentes esenciales de la preinversión bajo los parámetros establecidos por el <span class="highlight">Reglamento Básico de Preinversión</span>, garantizando que el proceso de gestión se articule de manera coherente con los requerimientos logísticos y estratégicos que demanda la Armada Boliviana.</p>
+            </div>
+            <div>
+              <div class="bar-chart">
+                <div class="slide-section-label" style="margin-bottom:10px;">Componentes del Desarrollo</div>
+                <div class="bar-row">
+                  <div class="bar-label" contenteditable="false">Identificación y Alineación</div>
+                  <div class="bar-track"><div class="bar-fill" style="width:95%;background:var(--gold);"></div></div>
+                  <div class="bar-val">95%</div>
+                </div>
+                <div class="bar-row">
+                  <div class="bar-label" contenteditable="false">ITCP</div>
+                  <div class="bar-track"><div class="bar-fill" style="width:85%;background:var(--sky);"></div></div>
+                  <div class="bar-val">85%</div>
+                </div>
+                <div class="bar-row">
+                  <div class="bar-label" contenteditable="false">Clasificación</div>
+                  <div class="bar-track"><div class="bar-fill" style="width:80%;background:var(--steel);"></div></div>
+                  <div class="bar-val">80%</div>
+                </div>
+                <div class="bar-row">
+                  <div class="bar-label" contenteditable="false">EDTP</div>
+                  <div class="bar-track"><div class="bar-fill" style="width:90%;background:var(--gold);"></div></div>
+                  <div class="bar-val">90%</div>
+                </div>
+                <div class="bar-row">
+                  <div class="bar-label" contenteditable="false">Financiamiento</div>
+                  <div class="bar-track"><div class="bar-fill" style="width:70%;background:var(--sky);"></div></div>
+                  <div class="bar-val">70%</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ══════════════════ SLIDE 5 – IDENTIFICACIÓN DE NECESIDAD ══════════════════ -->
+        <div class="slide" id="slide-5">
+          <div class="slide-section-label">Sección II · Subsección 1</div>
+          <div class="slide-title" contenteditable="false">IDENTIFICACIÓN<br>DE LA NECESIDAD</div>
+          <span class="accent-line"></span>
+          <div class="two-col">
+            <div class="slide-body">
+              <p contenteditable="false">La necesidad operativa surge de la urgencia por superar la <span class="highlight">dependencia técnica externa</span> que limita la autonomía logística y la seguridad de la flotilla fluvial estatal.</p>
+              <p contenteditable="false">El diagnóstico técnico ha determinado que la carencia de instalaciones propias para el mantenimiento mayor en la hidrovía Paraguay-Paraná <span class="highlight">debilita la capacidad de la Armada Boliviana</span> para ejercer un control soberano eficaz.</p>
+              <div class="tags" style="margin-top:16px;">
+                <span class="tag gold">Dependencia Externa</span>
+                <span class="tag">Diagnóstico Técnico</span>
+                <span class="tag green">Autonomía Logística</span>
+                <span class="tag">Control Soberano</span>
+                <span class="tag">Seguridad Fronteriza</span>
+              </div>
+            </div>
+            <div>
+              <div class="card" style="margin-bottom:14px;">
+                <div class="card-icon">⚠️</div>
+                <div class="card-title">Problema Central</div>
+                <div class="card-body" contenteditable="false">Carencia de instalaciones propias para mantenimiento mayor, que limita la eficiencia logística de la Armada en la hidrovía.</div>
+              </div>
+              <div class="card" style="margin-bottom:14px;">
+                <div class="card-icon">🎯</div>
+                <div class="card-title">Alineación Estratégica</div>
+                <div class="card-body" contenteditable="false">Eje 6 del Plan Bolivia 2026-2030: "Bolivia, bienestar para todos".</div>
+              </div>
+              <div class="card">
+                <div class="card-icon">📍</div>
+                <div class="card-title">Ubicación</div>
+                <div class="card-body" contenteditable="false">Canal Tamengo, Puerto Quijarro – zona fronteriza estratégica.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ══════════════════ SLIDE 6 – ALINEACIÓN ESTRATÉGICA ══════════════════ -->
+        <div class="slide" id="slide-6">
+          <div class="slide-section-label">Sección II · Plan Bolivia 2026-2030</div>
+          <div class="slide-title" contenteditable="false">ALINEACIÓN<br>ESTRATÉGICA</div>
+          <span class="accent-line"></span>
+          <div class="two-col">
+            <div>
+              <div class="card" style="border-color:var(--gold);margin-bottom:14px;">
+                <div class="card-icon">🏆</div>
+                <div class="card-title">Eje 6 · Plan Bolivia</div>
+                <div class="card-body" contenteditable="false">"Bolivia, bienestar para todos" – El Astillero Naval se constituye como un motor de bienestar social al garantizar infraestructura que facilita el comercio, reduce costos operativos y protege el ecosistema fluvial.</div>
+              </div>
+              <div class="card" style="margin-bottom:14px;">
+                <div class="card-icon">⚖️</div>
+                <div class="card-title">Misión Constitucional</div>
+                <div class="card-body" contenteditable="false">Las Fuerzas Armadas participan activamente en el desarrollo integral del Estado, conforme a su mandato constitucional.</div>
+              </div>
+              <div class="card">
+                <div class="card-icon">📜</div>
+                <div class="card-title">Marco Normativo RM 115</div>
+                <div class="card-body" contenteditable="false">Esta iniciativa se fundamenta como una intervención de alto impacto bajo el marco normativo de la Resolución Ministerial 115.</div>
+              </div>
+            </div>
+            <div>
+              <div class="img-slot" style="height:260px;" onclick="triggerImageUpload(this)">
+                <div class="img-slot-icon">🗺️</div>
+                <div class="img-slot-label">Mapa estratégico /<br>Imagen del Canal Tamengo</div>
+                <input type="file" accept="image/*" style="display:none" onchange="loadImage(this)">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ══════════════════ SLIDE 7 – ITCP ══════════════════ -->
+        <div class="slide" id="slide-7">
+          <div class="slide-section-label">Sección II · Subsección 2</div>
+          <div class="slide-title" contenteditable="false">INFORME TÉCNICO<br>DE CONDICIONES PREVIAS</div>
+          <span class="accent-line"></span>
+          <div class="slide-body">
+            <p contenteditable="false">El <span class="highlight">ITCP</span> constituye el filtro indispensable que permite validar, bajo criterios técnicos y legales, la viabilidad de iniciar el proceso de preinversión para el Astillero Naval.</p>
+          </div>
+          <div class="cards cols-3" style="margin-top:16px;">
+            <div class="card">
+              <div class="card-icon">🏠</div>
+              <div class="card-title">Disponibilidad Jurídica</div>
+              <div class="card-body" contenteditable="false">Asegurar la disponibilidad jurídica y física del predio ubicado a orillas del Canal Tamengo en Puerto Quijarro.</div>
+            </div>
+            <div class="card">
+              <div class="card-icon">📄</div>
+              <div class="card-title">Derecho Propietario</div>
+              <div class="card-body" contenteditable="false">Acreditación del derecho propietario e inexistencia de restricciones legales para uso de suelos industriales en la zona fronteriza.</div>
+            </div>
+            <div class="card">
+              <div class="card-icon">🌿</div>
+              <div class="card-title">Factores Ambientales</div>
+              <div class="card-body" contenteditable="false">Evaluación de la vulnerabilidad de la cuenca ante fenómenos hidrometeorológicos y análisis de riesgo de desastres.</div>
+            </div>
+            <div class="card">
+              <div class="card-icon">⚙️</div>
+              <div class="card-title">Justificación Técnica</div>
+              <div class="card-body" contenteditable="false">Demostrar que el emplazamiento seleccionado es idóneo para operaciones de gran magnitud.</div>
+            </div>
+            <div class="card">
+              <div class="card-icon">🤝</div>
+              <div class="card-title">Voluntad Institucional</div>
+              <div class="card-body" contenteditable="false">Formalización del compromiso de la Armada Boliviana y de las instancias municipales de Puerto Quijarro.</div>
+            </div>
+            <div class="card">
+              <div class="card-icon">🏛️</div>
+              <div class="card-title">Legitimación ante SEIF-D</div>
+              <div class="card-body" contenteditable="false">Presentación ante el Sistema Estatal de Inversión y Financiamiento para el Desarrollo.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ══════════════════ SLIDE 8 – CLASIFICACIÓN ══════════════════ -->
+        <div class="slide" id="slide-8">
+          <div class="slide-section-label">Sección II · Subsección 3</div>
+          <div class="slide-title" contenteditable="false">CLASIFICACIÓN<br>DEL PROYECTO</div>
+          <span class="accent-line"></span>
+          <div class="two-col">
+            <div>
+              <div class="card" style="border-color:var(--gold);margin-bottom:16px;">
+                <div class="card-icon">🏛️</div>
+                <div class="card-title">Proyecto Tipo IV</div>
+                <div class="card-body" contenteditable="false"><span class="highlight">Fortalecimiento Institucional</span> según la normativa vigente del Ministerio de Planificación del Desarrollo. Esta tipificación reconoce que la creación del astillero tiene como núcleo estratégico el incremento de las capacidades técnicas, operativas y de gestión.</div>
+              </div>
+              <div class="slide-body">
+                <p contenteditable="false">La clasificación como Tipo IV implica que el EDTP deberá poner especial énfasis en el componente de <span class="highlight">"capacidad institucional"</span>. Esto significa que, además de los diseños de ingeniería, el estudio debe detallar los modelos de gestión, protocolos de mantenimiento mayor, plan de capacitación y reingeniería de procesos.</p>
+              </div>
+            </div>
+            <div>
+              <!-- Donut chart SVG -->
+              <div class="slide-section-label" style="margin-bottom:12px;">Enfoque del Proyecto Tipo IV</div>
+              <div class="donut-wrap">
+                <svg width="160" height="160" viewBox="0 0 160 160">
+                  <circle cx="80" cy="80" r="60" fill="none" stroke="#1e3a6a" stroke-width="28"/>
+                  <circle cx="80" cy="80" r="60" fill="none" stroke="#c9973a" stroke-width="28" stroke-dasharray="113 264" stroke-dashoffset="0" transform="rotate(-90 80 80)"/>
+                  <circle cx="80" cy="80" r="60" fill="none" stroke="#4a90d9" stroke-width="28" stroke-dasharray="75 264" stroke-dashoffset="-113" transform="rotate(-90 80 80)"/>
+                  <circle cx="80" cy="80" r="60" fill="none" stroke="#1a7a4a" stroke-width="28" stroke-dasharray="76 264" stroke-dashoffset="-188" transform="rotate(-90 80 80)"/>
+                  <text x="80" y="85" text-anchor="middle" fill="white" font-family="Bebas Neue" font-size="14" letter-spacing="1">TIPO IV</text>
+                </svg>
+                <div class="donut-legend">
+                  <div class="legend-row"><div class="legend-dot" style="background:var(--gold)"></div><span contenteditable="false">Capacidades Técnicas (43%)</span></div>
+                  <div class="legend-row"><div class="legend-dot" style="background:var(--sky)"></div><span contenteditable="false">Infraestructura (28%)</span></div>
+                  <div class="legend-row"><div class="legend-dot" style="background:var(--green-light)"></div><span contenteditable="false">Formación RRHH (29%)</span></div>
+                </div>
+              </div>
+              <div class="slide-body" style="margin-top:12px;">
+                <p contenteditable="false">Esta categorización desplaza el foco de una simple valoración de costo-beneficio hacia un análisis de <span class="highlight">costo-eficiencia y efectividad institucional</span>.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ══════════════════ SLIDE 9 – EDTP GENERAL ══════════════════ -->
+        <div class="slide" id="slide-9">
+          <div class="slide-section-label">Sección II · Subsección 4</div>
+          <div class="slide-title" contenteditable="false">ELABORACIÓN DEL EDTP</div>
+          <span class="accent-line"></span>
+          <div class="slide-body">
+            <p contenteditable="false">El Estudio de Diseño Técnico de Preinversión (<span class="highlight">EDTP</span>) representa la fase culminante de la planificación, donde se materializa la visión estratégica del fortalecimiento institucional en componentes técnicos ejecutables.</p>
+          </div>
+          <hr class="gold-line">
+          <div class="cards cols-3" style="margin-top:8px;">
+            <div class="card" style="border-color:var(--gold);">
+              <div class="card-icon">⚙️</div>
+              <div class="card-title">Dimensión 1<br>Ingeniería</div>
+              <div class="card-body" contenteditable="false">Procesos y equipamiento: especificaciones de infraestructura técnica necesaria para el mantenimiento mayor del astillero.</div>
+            </div>
+            <div class="card" style="border-color:var(--sky);">
+              <div class="card-icon">👥</div>
+              <div class="card-title">Dimensión 2<br>Organizacional</div>
+              <div class="card-body" contenteditable="false">Talento humano: programas de especialización técnica, certificación de competencias y protocolos de gestión para el personal naval.</div>
+            </div>
+            <div class="card" style="border-color:var(--green-light);">
+              <div class="card-icon">♻️</div>
+              <div class="card-title">Dimensión 3<br>Sostenibilidad</div>
+              <div class="card-body" contenteditable="false">Estructura de costos operativos, mantenimiento preventivo y modelos de gestión de servicios a largo plazo.</div>
+            </div>
+          </div>
+          <div class="slide-body" style="margin-top:16px;">
+            <p contenteditable="false">El EDTP incluirá el análisis de riesgos técnicos y operativos, integrando medidas de mitigación que aseguren la continuidad del servicio en condiciones climáticas adversas o escenarios de alta demanda propios de la hidrovía.</p>
+          </div>
+        </div>
+
+        <!-- ══════════════════ SLIDE 10 – CONTENIDO REFERENCIAL EDTP ══════════════════ -->
+        <div class="slide" id="slide-10">
+          <div class="slide-section-label">Sección II · EDTP · Contenido RM 115</div>
+          <div class="slide-title" contenteditable="false">CONTENIDO REFERENCIAL<br>DEL EDTP</div>
+          <span class="accent-line"></span>
+          <div class="tbl-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Componente</th>
+                  <th>Descripción</th>
+                  <th>Responsable</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td contenteditable="false">1</td><td contenteditable="false">Diagnóstico de la situación actual</td><td contenteditable="false">Identifica el problema a solucionar incluyendo aspectos institucionales, legales, demográficos, económicos y sociales.</td><td contenteditable="false">Equipo técnico</td></tr>
+                <tr><td contenteditable="false">2</td><td contenteditable="false">Objetivos, componentes y resultados</td><td contenteditable="false">Define metas, productos esperados y resultados medibles del proyecto.</td><td contenteditable="false">Planificación</td></tr>
+                <tr><td contenteditable="false">3</td><td contenteditable="false">Presupuesto de inversión</td><td contenteditable="false">Presupuesto detallado con memorias de cálculo justificativas.</td><td contenteditable="false">Finanzas</td></tr>
+                <tr><td contenteditable="false">4</td><td contenteditable="false">Organización para la implementación</td><td contenteditable="false">Estructura organizacional y roles para la ejecución del proyecto.</td><td contenteditable="false">RRHH</td></tr>
+                <tr><td contenteditable="false">5</td><td contenteditable="false">Plan de Trabajo y Cronograma</td><td contenteditable="false">Cronograma de ejecución detallado por fases y actividades.</td><td contenteditable="false">Dirección de proyecto</td></tr>
+                <tr><td contenteditable="false">6</td><td contenteditable="false">Ítems de infraestructura</td><td contenteditable="false">Especificaciones de obras civiles cuando el proyecto incorpore infraestructura.</td><td contenteditable="false">Ingeniería civil</td></tr>
+                <tr><td contenteditable="false">7</td><td contenteditable="false">Ítems de equipamiento</td><td contenteditable="false">Lista y especificaciones de equipos a adquirir e instalar.</td><td contenteditable="false">Equipamiento naval</td></tr>
+                <tr><td contenteditable="false">8</td><td contenteditable="false">Determinación de costos</td><td contenteditable="false">Costeo detallado de inversión, operación y mantenimiento.</td><td contenteditable="false">Finanzas</td></tr>
+                <tr><td contenteditable="false">9</td><td contenteditable="false">Pliego de especificaciones técnicas</td><td contenteditable="false">Requisitos técnicos para la contratación de obras y servicios.</td><td contenteditable="false">Ingeniería</td></tr>
+                <tr><td contenteditable="false">10</td><td contenteditable="false">Conclusiones y recomendaciones</td><td contenteditable="false">Síntesis de hallazgos y recomendaciones para la siguiente fase.</td><td contenteditable="false">Coordinación</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- ══════════════════ SLIDE 11 – REGISTRO Y PROGRAMACIÓN ══════════════════ -->
+        <div class="slide" id="slide-11">
+          <div class="slide-section-label">Sección II · Subsección 5</div>
+          <div class="slide-title" contenteditable="false">REGISTRO Y<br>PROGRAMACIÓN</div>
+          <span class="accent-line"></span>
+          <div class="two-col">
+            <div class="slide-body">
+              <p contenteditable="false">El registro y programación constituyen el acto administrativo mediante el cual el proyecto adquiere <span class="highlight">existencia formal ante el Estado Plurinacional de Bolivia</span>.</p>
+              <p contenteditable="false">Esta etapa exige el ingreso obligatorio de toda la información técnica y financiera del estudio en el <span class="highlight">Sistema de Información sobre Inversiones (SISIN)</span>, gestionado por el Ministerio de Planificación del Desarrollo.</p>
+              <p contenteditable="false">La programación del proyecto debe articularse con el <span class="highlight">Plan Operativo Anual (POA)</span> y el Presupuesto General del Estado, asegurando que los recursos cuenten con respaldo presupuestario.</p>
+            </div>
+            <div>
+              <div class="card" style="margin-bottom:14px;border-color:var(--gold);">
+                <div class="card-icon">💻</div>
+                <div class="card-title">Sistema SISIN</div>
+                <div class="card-body" contenteditable="false">Plataforma de registro obligatorio para proyectos de inversión pública, gestionada por el Ministerio de Planificación.</div>
+              </div>
+              <div class="card" style="margin-bottom:14px;">
+                <div class="card-icon">📅</div>
+                <div class="card-title">POA</div>
+                <div class="card-body" contenteditable="false">Articulación con el Plan Operativo Anual para asegurar el flujo de caja programado en el sistema nacional.</div>
+              </div>
+              <div class="card">
+                <div class="card-icon">🔍</div>
+                <div class="card-title">Transparencia</div>
+                <div class="card-body" contenteditable="false">Garantiza el seguimiento del gasto, permitiendo supervisión del avance del fortalecimiento institucional en tiempo real.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ══════════════════ SLIDE 12 – FINANCIAMIENTO ══════════════════ -->
+        <div class="slide" id="slide-12">
+          <div class="slide-section-label">Sección II · Subsección 6</div>
+          <div class="slide-title" contenteditable="false">ASEGURAMIENTO<br>Y FINANCIAMIENTO</div>
+          <span class="accent-line"></span>
+          <div class="stat-row">
+            <div class="stat-box">
+              <div class="stat-num" contenteditable="false">$40M</div>
+              <div class="stat-label">Inversión mínima</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-num" contenteditable="false">$48M</div>
+              <div class="stat-label">Inversión máxima</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-num" contenteditable="false">3</div>
+              <div class="stat-label">Fuentes de financ.</div>
+            </div>
+          </div>
+          <div class="two-col" style="margin-top:10px;">
+            <div>
+              <div class="bar-chart">
+                <div class="slide-section-label" style="margin-bottom:10px;">Estructura de Financiamiento</div>
+                <div class="bar-row">
+                  <div class="bar-label" contenteditable="false">Tesoro General (TGN)</div>
+                  <div class="bar-track"><div class="bar-fill" style="width:60%;background:var(--gold);"></div></div>
+                  <div class="bar-val" contenteditable="false">60%</div>
+                </div>
+                <div class="bar-row">
+                  <div class="bar-label" contenteditable="false">Cooperación Internacional</div>
+                  <div class="bar-track"><div class="bar-fill" style="width:25%;background:var(--sky);"></div></div>
+                  <div class="bar-val" contenteditable="false">25%</div>
+                </div>
+                <div class="bar-row">
+                  <div class="bar-label" contenteditable="false">Alianzas Estratégicas</div>
+                  <div class="bar-track"><div class="bar-fill" style="width:15%;background:var(--green-light);"></div></div>
+                  <div class="bar-val" contenteditable="false">15%</div>
+                </div>
+              </div>
+            </div>
+            <div class="slide-body">
+              <p contenteditable="false">La estructura de financiamiento se fundamenta en un <span class="highlight">modelo de escalamiento</span>. Esta metodología permite que el Estado ejecute la inversión en fases sucesivas, facilitando la obtención de fondos de manera gradual y mejorando la capacidad de absorción financiera de la Armada Boliviana.</p>
+              <p contenteditable="false">La sostenibilidad financiera del proyecto se apoya en el <span class="highlight">modelo de gestión de servicios</span> a la flotilla fluvial estatal y a operadores privados, lo cual otorga a la institución mayor autonomía en su mantenimiento operativo futuro.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- ══════════════════ SLIDE 13 – CONTRATACIÓN PÚBLICA ══════════════════ -->
+        <div class="slide" id="slide-13">
+          <div class="slide-section-label">Sección II · Subsección 7</div>
+          <div class="slide-title" contenteditable="false">CONTRATACIÓN<br>PÚBLICA</div>
+          <span class="accent-line"></span>
+          <div class="slide-body">
+            <p contenteditable="false">La contratación pública se ejecutará bajo el amparo de la normativa vigente: <span class="highlight">Ley N° 1178</span> y el <span class="highlight">D.S. N° 0181</span> (Normas Básicas del Sistema de Administración de Bienes y Servicios).</p>
+          </div>
+          <div class="cards cols-2" style="margin-top:16px;">
+            <div class="card" style="border-color:var(--gold);">
+              <div class="card-icon">📢</div>
+              <div class="card-title">Licitación Pública Internacional</div>
+              <div class="card-body" contenteditable="false">Para infraestructura y maquinaria de alta precisión no producida en el país, garantizando acceso a tecnología de vanguardia.</div>
+            </div>
+            <div class="card">
+              <div class="card-icon">🔄</div>
+              <div class="card-title">Transferencia Tecnológica</div>
+              <div class="card-body" contenteditable="false">TDRs que incluyan cláusulas de transferencia de conocimiento técnico para que la Armada adquiera capacidad de gestión autónoma.</div>
+            </div>
+            <div class="card">
+              <div class="card-icon">⚖️</div>
+              <div class="card-title">Principios Rectores</div>
+              <div class="card-body" contenteditable="false">Economía, eficacia y transparencia en cada proceso de contratación, con retorno social demostrable.</div>
+            </div>
+            <div class="card">
+              <div class="card-icon">📊</div>
+              <div class="card-title">Planificación Escalonada</div>
+              <div class="card-body" contenteditable="false">Contrataciones sincronizadas con las fases de ejecución física, alineando adquisición con conclusión de obras civiles.</div>
+            </div>
+          </div>
+          <div class="tags" style="margin-top:12px;">
+            <span class="tag gold">Ley N° 1178</span>
+            <span class="tag">D.S. N° 0181</span>
+            <span class="tag">SABS</span>
+            <span class="tag green">LPI</span>
+            <span class="tag">TDRs</span>
+          </div>
+        </div>
+
+        <!-- ══════════════════ SLIDE 14 – EJECUCIÓN FÍSICA Y FINANCIERA ══════════════════ -->
+        <div class="slide" id="slide-14">
+          <div class="slide-section-label">Sección II · Subsección 8</div>
+          <div class="slide-title" contenteditable="false">EJECUCIÓN FÍSICA<br>Y FINANCIERA</div>
+          <span class="accent-line"></span>
+          <div class="two-col">
+            <div>
+              <div class="slide-body">
+                <p contenteditable="false">La ejecución física y financiera es la etapa donde se <span class="highlight">materializa el fortalecimiento institucional</span>, transformando los diseños conceptuales del EDTP en realidades operativas.</p>
+                <p contenteditable="false">Para un proyecto Tipo IV, esta fase coordina simultáneamente tres frentes: el avance de las obras de infraestructura, la adquisición e instalación de equipamiento especializado y la <span class="highlight">ejecución del plan de capacitación</span> y transferencia tecnológica.</p>
+              </div>
+              <div class="card" style="margin-top:14px;border-color:var(--gold);">
+                <div class="card-icon">🔄</div>
+                <div class="card-title">Sincronización</div>
+                <div class="card-body" contenteditable="false">La infraestructura física debe estar concluida en los plazos previstos para permitir el montaje del equipamiento técnico y la certificación del personal.</div>
+              </div>
+            </div>
+            <div>
+              <div class="slide-section-label" style="margin-bottom:10px;">Indicadores de Desempeño</div>
+              <div class="bar-chart">
+                <div class="bar-row">
+                  <div class="bar-label" contenteditable="false">Avance obra civil</div>
+                  <div class="bar-track"><div class="bar-fill" style="width:0%;background:var(--gold);" data-target="75"></div></div>
+                  <div class="bar-val" contenteditable="false">75%</div>
+                </div>
+                <div class="bar-row">
+                  <div class="bar-label" contenteditable="false">Personal capacitado</div>
+                  <div class="bar-track"><div class="bar-fill" style="width:0%;background:var(--sky);" data-target="60"></div></div>
+                  <div class="bar-val" contenteditable="false">60%</div>
+                </div>
+                <div class="bar-row">
+                  <div class="bar-label" contenteditable="false">Maquinaria recepcionada</div>
+                  <div class="bar-track"><div class="bar-fill" style="width:0%;background:var(--green-light);" data-target="40"></div></div>
+                  <div class="bar-val" contenteditable="false">40%</div>
+                </div>
+                <div class="bar-row">
+                  <div class="bar-label" contenteditable="false">Protocolos implementados</div>
+                  <div class="bar-track"><div class="bar-fill" style="width:0%;background:var(--silver);" data-target="30"></div></div>
+                  <div class="bar-val" contenteditable="false">30%</div>
+                </div>
+              </div>
+              <div class="img-slot" style="height:120px;margin-top:12px;" onclick="triggerImageUpload(this)">
+                <div class="img-slot-icon">🏗️</div>
+                <div class="img-slot-label">Imagen de ejecución / obra</div>
+                <input type="file" accept="image/*" style="display:none" onchange="loadImage(this)">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ══════════════════ SLIDE 15 – CRONOGRAMA ══════════════════ -->
+        <div class="slide" id="slide-15">
+          <div class="slide-section-label">Sección II · Cronograma</div>
+          <div class="slide-title" contenteditable="false">CRONOGRAMA<br>DE EJECUCIÓN</div>
+          <span class="accent-line"></span>
+          <div class="tbl-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Fase</th>
+                  <th>Actividad</th>
+                  <th>Duración</th>
+                  <th>Responsable</th>
+                  <th>Estado</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td contenteditable="false">Pre-inversión</td><td contenteditable="false">ITCP y diagnóstico</td><td contenteditable="false">3 meses</td><td contenteditable="false">Armada / Planificación</td><td contenteditable="false">✅ Completado</td></tr>
+                <tr><td contenteditable="false">Pre-inversión</td><td contenteditable="false">Elaboración del EDTP</td><td contenteditable="false">6 meses</td><td contenteditable="false">Consultores especializados</td><td contenteditable="false">🔄 En proceso</td></tr>
+                <tr><td contenteditable="false">Pre-inversión</td><td contenteditable="false">Registro en SISIN</td><td contenteditable="false">1 mes</td><td contenteditable="false">Ministerio de Planificación</td><td contenteditable="false">⏳ Pendiente</td></tr>
+                <tr><td contenteditable="false">Inversión</td><td contenteditable="false">Contratación pública (LPI)</td><td contenteditable="false">4 meses</td><td contenteditable="false">Unidad de contratación</td><td contenteditable="false">⏳ Pendiente</td></tr>
+                <tr><td contenteditable="false">Inversión</td><td contenteditable="false">Obras civiles e infraestructura</td><td contenteditable="false">18 meses</td><td contenteditable="false">Empresa constructora</td><td contenteditable="false">⏳ Pendiente</td></tr>
+                <tr><td contenteditable="false">Inversión</td><td contenteditable="false">Adquisición de equipamiento</td><td contenteditable="false">12 meses</td><td contenteditable="false">Proveedor internacional</td><td contenteditable="false">⏳ Pendiente</td></tr>
+                <tr><td contenteditable="false">Inversión</td><td contenteditable="false">Capacitación del personal</td><td contenteditable="false">24 meses</td><td contenteditable="false">Instituto técnico naval</td><td contenteditable="false">⏳ Pendiente</td></tr>
+                <tr><td contenteditable="false">Post-inversión</td><td contenteditable="false">Recepción definitiva y cierre</td><td contenteditable="false">2 meses</td><td contenteditable="false">Armada Boliviana / SEIF-D</td><td contenteditable="false">⏳ Pendiente</td></tr>
+                <tr><td contenteditable="false">Post-inversión</td><td contenteditable="false">Operación y evaluación posterior</td><td contenteditable="false">Permanente</td><td contenteditable="false">Armada Boliviana</td><td contenteditable="false">⏳ Pendiente</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- ══════════════════ SLIDE 16 – RECEPCIÓN Y CIERRE ══════════════════ -->
+        <div class="slide" id="slide-16">
+          <div class="slide-section-label">Sección II · Subsección 9</div>
+          <div class="slide-title" contenteditable="false">RECEPCIÓN<br>Y CIERRE</div>
+          <span class="accent-line"></span>
+          <div class="two-col">
+            <div>
+              <div class="slide-body">
+                <p contenteditable="false">La fase de recepción y cierre representa el <span class="highlight">hito formal</span> donde la Armada Boliviana asume la propiedad y responsabilidad total sobre la infraestructura y los sistemas instalados en Puerto Quijarro.</p>
+                <p contenteditable="false">Como proyecto de fortalecimiento institucional, la recepción incluye la transferencia de garantías, manuales de operación y la <span class="highlight">documentación que certifica la capacitación del personal</span>.</p>
+                <p contenteditable="false">El cierre administrativo ante el SEIF-D liquida el presupuesto ejecutado, formaliza las rendiciones de cuentas y archiva el expediente completo del proyecto.</p>
+              </div>
+            </div>
+            <div>
+              <div class="timeline">
+                <div class="tl-item">
+                  <div class="tl-dot"></div>
+                  <div class="tl-phase">Paso 1</div>
+                  <div class="tl-title" contenteditable="false">Verificación Técnica</div>
+                  <div class="tl-body" contenteditable="false">Verificación de que cada componente funcione conforme a las especificaciones técnicas del EDTP.</div>
+                </div>
+                <div class="tl-item">
+                  <div class="tl-dot"></div>
+                  <div class="tl-phase">Paso 2</div>
+                  <div class="tl-title" contenteditable="false">Transferencia de Garantías</div>
+                  <div class="tl-body" contenteditable="false">Entrega de garantías, manuales de operación y certificaciones de capacitación del personal.</div>
+                </div>
+                <div class="tl-item">
+                  <div class="tl-dot"></div>
+                  <div class="tl-phase">Paso 3</div>
+                  <div class="tl-title" contenteditable="false">Cierre Administrativo SEIF-D</div>
+                  <div class="tl-body" contenteditable="false">Liquidación del presupuesto, rendiciones de cuentas y archivo del expediente completo.</div>
+                </div>
+                <div class="tl-item">
+                  <div class="tl-dot"></div>
+                  <div class="tl-phase">Paso 4</div>
+                  <div class="tl-title" contenteditable="false">Integración Orgánica</div>
+                  <div class="tl-body" contenteditable="false">El astillero pasa de "proyecto en ejecución" a "infraestructura operativa" en la estructura de la Armada.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ══════════════════ SLIDE 17 – OPERACIÓN Y EVALUACIÓN ══════════════════ -->
+        <div class="slide" id="slide-17">
+          <div class="slide-section-label">Sección II · Subsección 10</div>
+          <div class="slide-title" contenteditable="false">OPERACIÓN Y<br>EVALUACIÓN POSTERIOR</div>
+          <span class="accent-line"></span>
+          <div class="two-col">
+            <div class="slide-body">
+              <p contenteditable="false">La etapa de operación es donde el astillero despliega su <span class="highlight">impacto real en el Eje 6</span>: "Bolivia, bienestar para todos". Durante este periodo, la infraestructura funcionará bajo un modelo de gestión que prioriza el mantenimiento preventivo y correctivo de la flotilla fluvial estatal.</p>
+              <p contenteditable="false">La capacidad institucional potenciada durante la ejecución permite la <span class="highlight">prestación de servicios a terceros</span>, generando un flujo de ingresos que garantiza la cobertura de los gastos de mantenimiento operativo.</p>
+              <p contenteditable="false">La <span class="highlight">evaluación posterior</span> es un imperativo ético y técnico. Pasados los primeros ciclos operativos, se llevará a cabo un análisis de impacto para verificar si el astillero logró efectivamente los objetivos de fortalecimiento institucional proyectados.</p>
+            </div>
+            <div>
+              <div class="card" style="margin-bottom:14px;border-color:var(--gold);">
+                <div class="card-icon">📊</div>
+                <div class="card-title">Indicadores de Impacto</div>
+                <div class="card-body" contenteditable="false">Reducción de tiempos de inactividad naval, mejora de la seguridad fluvial y dinamización de la economía regional en Puerto Quijarro.</div>
+              </div>
+              <div class="card" style="margin-bottom:14px;">
+                <div class="card-icon">🔄</div>
+                <div class="card-title">Retroalimentación</div>
+                <div class="card-body" contenteditable="false">Los resultados de la evaluación permitirán ajustar los modelos de gestión y definir futuras fases de expansión del astillero.</div>
+              </div>
+              <div class="card">
+                <div class="card-icon">💡</div>
+                <div class="card-title">Sostenibilidad</div>
+                <div class="card-body" contenteditable="false">Modelo de servicios a flotilla estatal y privada que garantiza la autonomía financiera del astillero a largo plazo.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ══════════════════ SLIDE 18 – PROCESO GENERAL (TIMELINE) ══════════════════ -->
+        <div class="slide" id="slide-18">
+          <div class="slide-section-label">Visión General · Proceso de Preinversión</div>
+          <div class="slide-title" contenteditable="false">CICLO DE VIDA<br>DEL PROYECTO</div>
+          <span class="accent-line"></span>
+          <div class="timeline" style="margin-top:8px;">
+            <div class="tl-item">
+              <div class="tl-dot" style="background:var(--gold)"></div>
+              <div class="tl-phase">Fase 1</div>
+              <div class="tl-title" contenteditable="false">Identificación de la Necesidad</div>
+              <div class="tl-body" contenteditable="false">Diagnóstico técnico: carencia de instalaciones de mantenimiento mayor en la hidrovía Paraguay-Paraná. Alineación con el Plan Bolivia 2026-2030.</div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-dot" style="background:var(--sky)"></div>
+              <div class="tl-phase">Fase 2</div>
+              <div class="tl-title" contenteditable="false">ITCP</div>
+              <div class="tl-body" contenteditable="false">Validación jurídica y técnica del predio. Disponibilidad de terreno, factores ambientales y voluntad institucional.</div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-dot" style="background:var(--gold)"></div>
+              <div class="tl-phase">Fase 3</div>
+              <div class="tl-title" contenteditable="false">Clasificación (Tipo IV)</div>
+              <div class="tl-body" contenteditable="false">Fortalecimiento institucional con énfasis en capacidades técnicas, operativas y de gestión de la Armada Boliviana.</div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-dot" style="background:var(--sky)"></div>
+              <div class="tl-phase">Fase 4</div>
+              <div class="tl-title" contenteditable="false">EDTP</div>
+              <div class="tl-body" contenteditable="false">Diseño técnico detallado: ingeniería, organización, sostenibilidad. Análisis de riesgos y medidas de mitigación.</div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-dot" style="background:var(--gold)"></div>
+              <div class="tl-phase">Fase 5</div>
+              <div class="tl-title" contenteditable="false">Registro y Programación (SISIN)</div>
+              <div class="tl-body" contenteditable="false">Institucionalización técnica del proyecto en el sistema estatal. Articulación con POA y Presupuesto General del Estado.</div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-dot" style="background:var(--sky)"></div>
+              <div class="tl-phase">Fase 6</div>
+              <div class="tl-title" contenteditable="false">Aseguramiento y Financiamiento</div>
+              <div class="tl-body" contenteditable="false">Diversificación de fuentes: TGN, cooperación internacional y alianzas. Modelo de escalamiento de $40-48M USD.</div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-dot" style="background:var(--gold)"></div>
+              <div class="tl-phase">Fase 7</div>
+              <div class="tl-title" contenteditable="false">Contratación Pública</div>
+              <div class="tl-body" contenteditable="false">LPI para maquinaria especializada. TDRs con transferencia tecnológica. Bajo Ley N° 1178 y D.S. N° 0181.</div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-dot" style="background:var(--sky)"></div>
+              <div class="tl-phase">Fase 8</div>
+              <div class="tl-title" contenteditable="false">Ejecución Física y Financiera</div>
+              <div class="tl-body" contenteditable="false">Construcción de varadero, instalación de equipamiento y capacitación del personal naval de manera sincronizada.</div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-dot" style="background:var(--gold)"></div>
+              <div class="tl-phase">Fase 9</div>
+              <div class="tl-title" contenteditable="false">Recepción y Cierre</div>
+              <div class="tl-body" contenteditable="false">Verificación técnica, liquidación presupuestaria y archivo del expediente ante el SEIF-D.</div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-dot" style="background:var(--green-light)"></div>
+              <div class="tl-phase">Fase 10</div>
+              <div class="tl-title" contenteditable="false">Operación y Evaluación Posterior</div>
+              <div class="tl-body" contenteditable="false">Prestación de servicios navales, impacto en el desarrollo regional y evaluación de logro de objetivos institucionales.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ══════════════════ SLIDE 19 – MAPA DEL ASTILLERO ══════════════════ -->
+        <div class="slide" id="slide-19">
+          <div class="slide-section-label">Infraestructura · Vista General</div>
+          <div class="slide-title" contenteditable="false">COMPONENTES DEL<br>ASTILLERO NAVAL</div>
+          <span class="accent-line"></span>
+          <div class="three-col">
+            <div class="card">
+              <div class="card-icon">🚢</div>
+              <div class="card-title">Varadero Naval</div>
+              <div class="card-body" contenteditable="false">Estructura principal para el levante y mantenimiento de embarcaciones de la flotilla fluvial estatal.</div>
+            </div>
+            <div class="card">
+              <div class="card-icon">🔧</div>
+              <div class="card-title">Talleres Especializados</div>
+              <div class="card-body" contenteditable="false">Talleres de mecánica naval, electricidad, soldadura y pintura con equipamiento de alta precisión.</div>
+            </div>
+            <div class="card">
+              <div class="card-icon">🏗️</div>
+              <div class="card-title">Infraestructura Civil</div>
+              <div class="card-body" contenteditable="false">Edificios administrativos, depósitos, áreas de capacitación y zonas de seguridad perimetral.</div>
+            </div>
+            <div class="card">
+              <div class="card-icon">⚡</div>
+              <div class="card-title">Sistemas de Energía</div>
+              <div class="card-body" contenteditable="false">Suministro eléctrico industrial, generadores de respaldo y sistemas de gestión energética.</div>
+            </div>
+            <div class="card">
+              <div class="card-icon">💧</div>
+              <div class="card-title">Gestión Hídrica</div>
+              <div class="card-body" contenteditable="false">Sistemas de tratamiento de aguas residuales industriales y control ambiental del Canal Tamengo.</div>
+            </div>
+            <div class="card">
+              <div class="card-icon">📡</div>
+              <div class="card-title">Tecnología & Comunicaciones</div>
+              <div class="card-body" contenteditable="false">Sistemas de comunicación naval, software de gestión de mantenimiento y control de operaciones.</div>
+            </div>
+          </div>
+          <div class="img-slot" style="height:140px;margin-top:16px;" onclick="triggerImageUpload(this)">
+            <div class="img-slot-icon">🏛️</div>
+            <div class="img-slot-label">Plano / imagen del astillero o layout del proyecto</div>
+            <input type="file" accept="image/*" style="display:none" onchange="loadImage(this)">
+          </div>
+        </div>
+
+        <!-- ══════════════════ SLIDE 20 – ANÁLISIS DE RIESGOS ══════════════════ -->
+        <div class="slide" id="slide-20">
+          <div class="slide-section-label">Análisis · Gestión de Riesgos</div>
+          <div class="slide-title" contenteditable="false">ANÁLISIS DE<br>RIESGOS</div>
+          <span class="accent-line"></span>
+          <div class="tbl-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Riesgo</th>
+                  <th>Tipo</th>
+                  <th>Probabilidad</th>
+                  <th>Impacto</th>
+                  <th>Medida de Mitigación</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td contenteditable="false">Inundaciones en el Canal Tamengo</td><td contenteditable="false">Hidrometeorológico</td><td contenteditable="false">Media</td><td contenteditable="false">Alto</td><td contenteditable="false">Diseño con cotas de inundación, barreras protectoras y protocolos de emergencia.</td></tr>
+                <tr><td contenteditable="false">Retrasos en la contratación pública</td><td contenteditable="false">Administrativo</td><td contenteditable="false">Alta</td><td contenteditable="false">Medio</td><td contenteditable="false">Planificación anticipada de TDRs y coordinación con la unidad de contrataciones.</td></tr>
+                <tr><td contenteditable="false">Falta de personal técnico especializado</td><td contenteditable="false">Institucional</td><td contenteditable="false">Media</td><td contenteditable="false">Alto</td><td contenteditable="false">Programas de capacitación paralelos a la construcción; convenios con instituciones técnicas.</td></tr>
+                <tr><td contenteditable="false">Variaciones en el tipo de cambio</td><td contenteditable="false">Financiero</td><td contenteditable="false">Media</td><td contenteditable="false">Alto</td><td contenteditable="false">Contratos en moneda estable; seguros de cambio para adquisiciones internacionales.</td></tr>
+                <tr><td contenteditable="false">Restricciones legales del predio</td><td contenteditable="false">Legal</td><td contenteditable="false">Baja</td><td contenteditable="false">Muy Alto</td><td contenteditable="false">ITCP detallado y saneamiento legal completo antes del inicio del EDTP.</td></tr>
+                <tr><td contenteditable="false">Impacto ambiental no previsto</td><td contenteditable="false">Ambiental</td><td contenteditable="false">Baja</td><td contenteditable="false">Alto</td><td contenteditable="false">EIA exhaustiva, monitoreo continuo del ecosistema hídrico del Canal Tamengo.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- ══════════════════ SLIDE 21 – IMPACTO SOCIOECONÓMICO ══════════════════ -->
+        <div class="slide" id="slide-21">
+          <div class="slide-section-label">Impacto · Análisis Socioeconómico</div>
+          <div class="slide-title" contenteditable="false">IMPACTO<br>SOCIOECONÓMICO</div>
+          <span class="accent-line"></span>
+          <div class="stat-row">
+            <div class="stat-box">
+              <div class="stat-num" contenteditable="false">↑</div>
+              <div class="stat-label">Empleo calificado regional</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-num" contenteditable="false">↓</div>
+              <div class="stat-label">Dependencia técnica externa</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-num" contenteditable="false">↑</div>
+              <div class="stat-label">Comercio en hidrovía</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-num" contenteditable="false">↑</div>
+              <div class="stat-label">Seguridad fronteriza</div>
+            </div>
+          </div>
+          <div class="cards cols-2" style="margin-top:12px;">
+            <div class="card">
+              <div class="card-icon">👥</div>
+              <div class="card-title">Desarrollo de RRHH</div>
+              <div class="card-body" contenteditable="false">Profesionalización permanente del talento humano naval, generando capacidades técnicas especializadas en la región.</div>
+            </div>
+            <div class="card">
+              <div class="card-icon">🚢</div>
+              <div class="card-title">Servicios a Terceros</div>
+              <div class="card-body" contenteditable="false">Prestación de servicios de mantenimiento a operadores privados, dinamizando la actividad económica en Puerto Quijarro.</div>
+            </div>
+            <div class="card">
+              <div class="card-icon">🌐</div>
+              <div class="card-title">Integración Regional</div>
+              <div class="card-body" contenteditable="false">Fortalecimiento de la red de transporte fluvial que conecta Bolivia con los mercados del Río de la Plata y Brasil.</div>
+            </div>
+            <div class="card">
+              <div class="card-icon">🏙️</div>
+              <div class="card-title">Desarrollo de Puerto Quijarro</div>
+              <div class="card-body" contenteditable="false">El astillero como polo de desarrollo urbano e industrial en la zona fronteriza con Brasil, generando bienestar regional.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ══════════════════ SLIDE 22 – CONCLUSIONES ══════════════════ -->
+        <div class="slide" id="slide-22">
+          <div class="slide-section-label">Sección III</div>
+          <div class="slide-title" contenteditable="false">CONCLUSIONES</div>
+          <span class="accent-line"></span>
+          <div class="concl-item">
+            <div class="concl-icon">✅</div>
+            <div class="concl-text" contenteditable="false">La aplicación estricta de los procedimientos de gestión establecidos en el Reglamento Básico de Preinversión <strong>FACILITA</strong> la viabilidad técnico-administrativa del proyecto ante las instancias del Estado, evitando la improvisación en la toma de decisiones al exigir puntos de control obligatorios.</div>
+          </div>
+          <div class="concl-item">
+            <div class="concl-icon">⚓</div>
+            <div class="concl-text" contenteditable="false">La consolidación de un astillero naval con capacidades de mantenimiento mayor en el Canal Tamengo – Puerto Quijarro <strong>FACILITA</strong> el ejercicio soberano de la Armada Boliviana sobre las rutas comerciales, superando la vulnerabilidad logística de la dependencia técnica extranjera.</div>
+          </div>
+          <div class="concl-item">
+            <div class="concl-icon">👥</div>
+            <div class="concl-text" contenteditable="false">La implementación de procesos estandarizados de capacitación técnica <strong>PERMITE</strong> la profesionalización permanente del talento humano naval, asegurando la operatividad autónoma y sostenible de la infraestructura instalada.</div>
+          </div>
+          <div class="concl-item">
+            <div class="concl-icon">🏆</div>
+            <div class="concl-text" contenteditable="false">La ejecución del proyecto bajo el marco de los ejes estratégicos del Plan Bolivia (2026-2030) <strong>EVITA</strong> la dispersión de esfuerzos institucionales y garantiza que la inversión pública se traduzca efectivamente en bienestar social para la región.</div>
+          </div>
+        </div>
+
+        <!-- ══════════════════ SLIDE 23 – LECCIONES APRENDIDAS ══════════════════ -->
+        <div class="slide" id="slide-23">
+          <div class="slide-section-label">Sección IV</div>
+          <div class="slide-title" contenteditable="false">LECCIONES<br>APRENDIDAS</div>
+          <span class="accent-line"></span>
+          <div class="three-col">
+            <div class="card" style="border-color:var(--gold);">
+              <div class="card-icon">📋</div>
+              <div class="card-title">Lección 1<br>Normativa como guía</div>
+              <div class="card-body" contenteditable="false">La aplicación de las normas básicas de preinversión transforma el proyecto de una simple idea a una intervención ejecutable. El cumplimiento de cada fase administrativa asegura la legitimidad y el acceso a recursos financieros estatales.</div>
+            </div>
+            <div class="card" style="border-color:var(--sky);">
+              <div class="card-icon">🧠</div>
+              <div class="card-title">Lección 2<br>Capital humano primero</div>
+              <div class="card-body" contenteditable="false">El éxito radica en priorizar el desarrollo de capacidades humanas y transferencia tecnológica sobre la mera construcción física. La soberanía técnica real se logra solo cuando la institución gestiona y mantiene sus propios activos.</div>
+            </div>
+            <div class="card" style="border-color:var(--green-light);">
+              <div class="card-icon">🗺️</div>
+              <div class="card-title">Lección 3<br>Visión estratégica</div>
+              <div class="card-body" contenteditable="false">La articulación con el Eje 6 del Plan Bolivia 2026-2030 dota a la infraestructura naval de un propósito social indiscutible. La alineación con la misión constitucional convierte la gestión en una prioridad del Estado que trasciende los periodos de gobierno.</div>
+            </div>
+          </div>
+          <div class="img-slot" style="height:130px;margin-top:16px;" onclick="triggerImageUpload(this)">
+            <div class="img-slot-icon">🎓</div>
+            <div class="img-slot-label">Imagen ilustrativa de lecciones / equipos</div>
+            <input type="file" accept="image/*" style="display:none" onchange="loadImage(this)">
+          </div>
+        </div>
+
+        <!-- ══════════════════ SLIDE 24 – CIERRE / REFERENCIAS ══════════════════ -->
+        <div class="slide" id="slide-24">
+          <div class="slide-section-label">Cierre · Referencias Normativas</div>
+          <div class="slide-title" contenteditable="false">MARCO NORMATIVO<br>Y REFERENCIAS</div>
+          <span class="accent-line"></span>
+          <div class="tbl-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Norma / Instrumento</th>
+                  <th>Descripción</th>
+                  <th>Aplicación en el Proyecto</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td contenteditable="false">RM 115 – Reglamento Básico de Preinversión</td><td contenteditable="false">Regula el proceso de preinversión para proyectos de inversión pública en Bolivia.</td><td contenteditable="false">Marco rector de todas las fases del proyecto desde el ITCP hasta el EDTP.</td></tr>
+                <tr><td contenteditable="false">Plan Bolivia 2026-2030</td><td contenteditable="false">Plan nacional de desarrollo del Estado Plurinacional de Bolivia.</td><td contenteditable="false">Alineación con el Eje 6: "Bolivia, bienestar para todos".</td></tr>
+                <tr><td contenteditable="false">Ley N° 1178 – SAFCO</td><td contenteditable="false">Ley de Administración y Control Gubernamentales.</td><td contenteditable="false">Rige los procesos de contratación pública y administración de recursos.</td></tr>
+                <tr><td contenteditable="false">D.S. N° 0181 – SABS</td><td contenteditable="false">Normas Básicas del Sistema de Administración de Bienes y Servicios.</td><td contenteditable="false">Regula la licitación pública internacional para maquinaria especializada.</td></tr>
+                <tr><td contenteditable="false">SISIN</td><td contenteditable="false">Sistema de Información sobre Inversiones del Estado.</td><td contenteditable="false">Registro obligatorio del proyecto y seguimiento de la ejecución física y financiera.</td></tr>
+                <tr><td contenteditable="false">SEIF-D</td><td contenteditable="false">Sistema Estatal de Inversión y Financiamiento para el Desarrollo.</td><td contenteditable="false">Instancia de validación del ITCP y de cierre administrativo del proyecto.</td></tr>
+                <tr><td contenteditable="false">Política Fluvio-Marítima · Armada Boliviana</td><td contenteditable="false">Marco de política institucional para la gestión fluvial y marítima.</td><td contenteditable="false">Alineación estratégica con la visión de la Armada Boliviana para la hidrovía.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="card" style="margin-top:16px;border-color:var(--gold);text-align:center;">
+            <div class="card-body" contenteditable="false" style="font-style:italic;color:var(--gold-light);">"Documento elaborado en la gestión 2026, con fines académicos"</div>
+          </div>
+        </div>
+
+        <!-- ══════════════════ SLIDE 25 – FIN ══════════════════ -->
+        <div class="slide" id="slide-25">
+          <div style="display:flex;flex-direction:column;justify-content:center;align-items:center;height:100%;text-align:center;position:relative;">
+            <div style="position:absolute;inset:0;opacity:.05;background-image:repeating-linear-gradient(45deg,var(--steel) 0,var(--steel) 1px,transparent 0,transparent 50%);background-size:20px 20px;"></div>
+            <div style="position:relative;z-index:1;">
+              <div class="slide-section-label" style="text-align:center;">⚓ Armada Boliviana · 2026</div>
+              <div style="font-family:var(--font-display);font-size:80px;letter-spacing:8px;color:var(--gold);line-height:1;margin:12px 0;">FIN</div>
+              <div style="font-family:var(--font-display);font-size:26px;letter-spacing:4px;color:var(--white);margin-bottom:16px;" contenteditable="false">CONSTRUCCIÓN Y EQUIPAMIENTO<br>DEL ASTILLERO NAVAL</div>
+              <div style="font-family:var(--font-display);font-size:18px;letter-spacing:3px;color:var(--ice);" contenteditable="false">PUERTO QUIJARRO – CANAL TAMENGO</div>
+              <hr class="gold-line" style="max-width:300px;margin:24px auto;">
+              <div class="slide-body" style="max-width:500px;margin:0 auto;" contenteditable="false">
+                Estudio de caso elaborado en la gestión 2026 con fines académicos. Los datos y proyecciones presentados corresponden a la planificación institucional de preinversión pública.
+              </div>
+              <div style="margin-top:24px;">
+                <div class="cover-badge" contenteditable="false">DOCUMENTO ACADÉMICO · GESTIÓN 2026</div>
+              </div>
+            </div>
+            <div style="margin-top:30px;position:relative;z-index:1;width:100%;max-width:500px;">
+              <div class="img-slot" style="height:140px;" onclick="triggerImageUpload(this)">
+                <div class="img-slot-icon">🎖️</div>
+                <div class="img-slot-label">Logo institucional / escudo</div>
+                <input type="file" accept="image/*" style="display:none" onchange="loadImage(this)">
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /slide-viewport -->
+
+      <!-- NAV BAR -->
+      <div id="navbar">
+        <button class="nav-btn" onclick="changeSlide(-1)">◀</button>
+        <div class="progress-bar-wrap">
+          <div id="progress-bar" style="width:4%"></div>
+        </div>
+        <button class="nav-btn" onclick="changeSlide(1)">▶</button>
+      </div>
+    </div><!-- /slide-area -->
+  </div><!-- /main -->
+</div><!-- /app -->
+
+<!-- ═══════════════════════════ MODALS ═══════════════════════════ -->
+
+<!-- Upload Image Modal -->
+<div class="modal-overlay" id="upload-modal">
+  <div class="modal">
+    <h2>📷 SUBIR IMAGEN</h2>
+    <p style="color:var(--silver);font-size:13px;margin-bottom:16px;">Haz clic en cualquier recuadro punteado de la infografía para reemplazar la imagen en ese lugar, o selecciona aquí la imagen y elige a qué slide agregarla.</p>
+    <label>Seleccionar imagen desde tu dispositivo</label>
+    <input type="file" accept="image/*" id="global-image-input" onchange="handleGlobalImage(this)">
+    <label>Seleccionar slide destino</label>
+    <select id="image-slide-select">
+      <option value="">-- elige slide --</option>
+    </select>
+    <div class="modal-btns">
+      <button class="modal-btn secondary" onclick="closeModal('upload-modal')">Cancelar</button>
+      <button class="modal-btn primary" onclick="applyGlobalImage()">Agregar imagen</button>
+    </div>
+  </div>
+</div>
+
+<!-- Add Slide Modal -->
+<div class="modal-overlay" id="add-slide-modal">
+  <div class="modal">
+    <h2>➕ AGREGAR SLIDE</h2>
+    <label>Título del slide</label>
+    <input type="text" id="new-slide-title" placeholder="Ej: Análisis Financiero">
+    <label>Subtítulo (sección)</label>
+    <input type="text" id="new-slide-section" placeholder="Ej: Sección V · Costos">
+    <label>Contenido principal</label>
+    <textarea id="new-slide-content" placeholder="Escribe aquí el contenido del slide..."></textarea>
+    <div class="modal-btns">
+      <button class="modal-btn secondary" onclick="closeModal('add-slide-modal')">Cancelar</button>
+      <button class="modal-btn primary" onclick="addNewSlide()">Crear Slide</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ─── STATE ───
+let current = 0;
+let editMode = false;
+
+// Only grab slides inside the viewport — never from modals
+function getSlides() {
+  return Array.from(document.querySelectorAll('#slide-viewport .slide'));
+}
+
+// ─── SIDEBAR BUILD ───
+const sidebar = document.getElementById('sidebar');
+const slideTitles = [
+  'Portada','Índice General','Introducción','Contexto Estratégico','Desarrollo',
+  'Identificación de la Necesidad','Alineación Estratégica','ITCP','Clasificación del Proyecto',
+  'EDTP – General','Contenido Referencial EDTP','Registro y Programación',
+  'Aseguramiento y Financiamiento','Contratación Pública','Ejecución Física y Financiera',
+  'Cronograma de Ejecución','Recepción y Cierre','Operación y Evaluación',
+  'Ciclo de Vida','Componentes del Astillero','Análisis de Riesgos',
+  'Impacto Socioeconómico','Conclusiones','Lecciones Aprendidas',
+  'Marco Normativo','Cierre / Fin'
+];
+
+function buildSidebar() {
+  sidebar.innerHTML = '';
+  getSlides().forEach((sl, i) => {
+    const t = document.createElement('div');
+    t.className = 'thumb' + (i === current ? ' active' : '');
+    t.innerHTML = `<div class="thumb-num">SLIDE ${i+1}</div><div class="thumb-title">${slideTitles[i] || 'Slide '+(i+1)}</div>`;
+    t.onclick = () => goTo(i);
+    sidebar.appendChild(t);
+  });
+}
+
+// ─── NAVIGATION ───
+function goTo(n) {
+  const allSlides = getSlides();
+  if (n < 0 || n >= allSlides.length) return;
+  allSlides.forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.thumb').forEach(t => t.classList.remove('active'));
+  current = n;
+  allSlides[current].classList.add('active');
+  allSlides[current].scrollTop = 0;
+  const allThumbs = document.querySelectorAll('.thumb');
+  if (allThumbs[current]) {
+    allThumbs[current].classList.add('active');
+    allThumbs[current].scrollIntoView({ block: 'nearest' });
+  }
+  const pct = allSlides.length > 1 ? ((current) / (allSlides.length - 1) * 100).toFixed(1) : 0;
+  document.getElementById('progress-bar').style.width = pct + '%';
+  document.getElementById('slide-counter').textContent = `SLIDE ${current+1} / ${allSlides.length}`;
+}
+
+function changeSlide(dir) {
+  goTo(current + dir);
+}
+
+// Keyboard
+document.addEventListener('keydown', e => {
+  if (['INPUT','TEXTAREA','SELECT'].includes(e.target.tagName) || e.target.contentEditable === 'true') return;
+  if (e.key === 'ArrowRight' || e.key === 'ArrowDown') changeSlide(1);
+  if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') changeSlide(-1);
+});
+
+// ─── EDIT MODE ───
+function toggleEdit() {
+  editMode = !editMode;
+  const editables = document.querySelectorAll('[contenteditable]');
+  editables.forEach(el => {
+    el.contentEditable = editMode ? 'true' : 'false';
+  });
+  const btn = document.querySelector('.top-btn');
+  document.querySelectorAll('.top-btn').forEach(b => {
+    if (b.textContent.includes('Editar') || b.textContent.includes('Guardar')) {
+      b.textContent = editMode ? '💾 Guardar' : '✏️ Editar';
+      b.classList.toggle('gold', editMode);
+    }
+  });
+}
+
+// ─── IMAGE UPLOAD ───
+function triggerImageUpload(slot) {
+  const input = slot.querySelector('input[type="file"]');
+  if (input) input.click();
+}
+
+function loadImage(input) {
+  const slot = input.closest('.img-slot');
+  const file = input.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    // remove existing img
+    const old = slot.querySelector('img');
+    if (old) old.remove();
+    const icon = slot.querySelector('.img-slot-icon');
+    const label = slot.querySelector('.img-slot-label');
+    if (icon) icon.style.display = 'none';
+    if (label) label.style.display = 'none';
+    const img = document.createElement('img');
+    img.src = e.target.result;
+    slot.appendChild(img);
+  };
+  reader.readAsDataURL(file);
+}
+
+// ─── GLOBAL IMAGE MODAL ───
+let globalImageData = null;
+
+function openUploadModal() {
+  const sel = document.getElementById('image-slide-select');
+  sel.innerHTML = '<option value="">-- elige slide --</option>';
+  getSlides().forEach((sl, i) => {
+    const op = document.createElement('option');
+    op.value = i;
+    op.textContent = `Slide ${i+1} – ${slideTitles[i] || ''}`;
+    sel.appendChild(op);
+  });
+  document.getElementById('upload-modal').classList.add('open');
+}
+
+function handleGlobalImage(input) {
+  const file = input.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = (e) => { globalImageData = e.target.result; };
+  reader.readAsDataURL(file);
+}
+
+function applyGlobalImage() {
+  if (!globalImageData) { alert('Por favor selecciona una imagen primero.'); return; }
+  const idx = document.getElementById('image-slide-select').value;
+  if (idx === '') { alert('Por favor selecciona un slide destino.'); return; }
+  const slide = getSlides()[parseInt(idx)];
+  let slot = slide.querySelector('.img-slot');
+  if (!slot) {
+    // create a new slot at the bottom of the slide
+    slot = document.createElement('div');
+    slot.className = 'img-slot';
+    slot.style.height = '200px';
+    slot.style.marginTop = '16px';
+    slot.onclick = () => { const inp = slot.querySelector('input'); if (inp) inp.click(); };
+    const inp = document.createElement('input');
+    inp.type = 'file'; inp.accept = 'image/*'; inp.style.display = 'none';
+    inp.onchange = (e) => loadImage(e.target);
+    const lbl = document.createElement('div');
+    lbl.className = 'img-slot-label';
+    lbl.textContent = 'Imagen agregada';
+    slot.appendChild(inp);
+    slot.appendChild(lbl);
+    slide.appendChild(slot);
+  }
+  const old = slot.querySelector('img');
+  if (old) old.remove();
+  const icon = slot.querySelector('.img-slot-icon');
+  const label = slot.querySelector('.img-slot-label');
+  if (icon) icon.style.display = 'none';
+  if (label) label.style.display = 'none';
+  const img = document.createElement('img');
+  img.src = globalImageData;
+  slot.appendChild(img);
+  closeModal('upload-modal');
+  goTo(parseInt(idx));
+}
+
+// ─── ADD SLIDE ───
+function openAddSlideModal() {
+  document.getElementById('add-slide-modal').classList.add('open');
+}
+
+function addNewSlide() {
+  const title = document.getElementById('new-slide-title').value || 'Nuevo Slide';
+  const section = document.getElementById('new-slide-section').value || 'Sección Adicional';
+  const content = document.getElementById('new-slide-content').value || 'Contenido del slide.';
+
+  const allSlides = document.querySelectorAll('#slide-viewport .slide');
+  const newId = 'slide-custom-' + Date.now();
+  const newSlide = document.createElement('div');
+  newSlide.className = 'slide';
+  newSlide.id = newId;
+  newSlide.innerHTML = `
+    <div class="slide-section-label" contenteditable="${editMode}">${section}</div>
+    <div class="slide-title" contenteditable="${editMode}">${title.toUpperCase()}</div>
+    <span class="accent-line"></span>
+    <div class="slide-body">
+      <p contenteditable="${editMode}">${content}</p>
+    </div>
+    <div class="img-slot" style="height:180px;margin-top:16px;" onclick="triggerImageUpload(this)">
+      <div class="img-slot-icon">🖼️</div>
+      <div class="img-slot-label">Haz clic para agregar imagen</div>
+      <input type="file" accept="image/*" style="display:none" onchange="loadImage(this)">
+    </div>
+  `;
+  document.getElementById('slide-viewport').appendChild(newSlide);
+  slideTitles.push(title);
+  buildSidebar();
+  closeModal('add-slide-modal');
+  goTo(getSlides().length - 1);
+  // clear fields
+  document.getElementById('new-slide-title').value = '';
+  document.getElementById('new-slide-section').value = '';
+  document.getElementById('new-slide-content').value = '';
+}
+
+// ─── MODALS ───
+function closeModal(id) {
+  document.getElementById(id).classList.remove('open');
+}
+document.querySelectorAll('.modal-overlay').forEach(m => {
+  m.addEventListener('click', e => { if (e.target === m) m.classList.remove('open'); });
+});
+
+// ─── INIT ───
+buildSidebar();
+goTo(0);
+</script>
+</body>
+</html>
